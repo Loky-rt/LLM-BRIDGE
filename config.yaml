@@ -1,0 +1,42 @@
+extender_type: "service"
+extender_file: "service_mcp.so"
+ax_file: "ax_config.axs"
+
+service_name: "LLM-Bridge"
+service_config: |
+  api_key: "sk-ant-usr-xxxxxxxxx--xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  model: "claude-opus-4-6"
+  api_url: "https://api.anthropic.com/v1/messages"
+  api_format: "claude"
+
+# ── Examples ──────────────────────────────────────────────────────────────
+#
+# Claude (default):
+#   api_key: "sk-ant-..."
+#   model: "claude-opus-4-6"
+#   api_url: "https://api.anthropic.com/v1/messages"
+#   api_format: "claude"
+#
+# DeepSeek:
+#   api_key: "sk-..."
+#   model: "deepseek-flash"
+#   api_url: "https://api.deepseek.com/chat/completions"
+#   api_format: "openai"
+#
+# Groq:
+#   api_key: "gsk_..."
+#   model: "llama-3.3-70b-versatile"
+#   api_url: "https://api.groq.com/openai/v1/chat/completions"
+#   api_format: "openai"
+#
+# Ollama (local):
+#   api_key: "ollama"
+#   model: "llama3.1"
+#   api_url: "http://localhost:11434/v1/chat/completions"
+#   api_format: "openai"
+#
+# OpenAI:
+#   api_key: "sk-..."
+#   model: "gpt-4o"
+#   api_url: "https://api.openai.com/v1/chat/completions"
+#   api_format: "openai"
