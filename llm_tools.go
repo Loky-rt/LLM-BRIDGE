@@ -478,7 +478,7 @@ func toolAgentExecute(agentId int64, cmdline string, operator string) (string, e
 	Ts.TsLogAdd(adaptix.LogStatusInfo, 0, "llm-bridge", "execute",
 		"agent=#%d cmdline=[%s] len=%d", agentId, cmdline, len(cmdline))
 
-	args, cmdName, _, _, parseOk := dynamicParseArgs(agentId, cmdline)
+	args, _, _, _, parseOk := dynamicParseArgs(agentId, cmdline)
 	if !parseOk {
 		return "", fmt.Errorf("command not found or failed to parse: %s", cmdline)
 	}
@@ -501,13 +501,16 @@ func toolAgentExecute(agentId int64, cmdline string, operator string) (string, e
 		return "", fmt.Errorf("hook resolution failed: %w", hErr)
 	}
 
-	err := Ts.TsAgentCommand(agentData.Name, agentId, operator,
+	taskId, _, err := Ts.TsAgentCommandResult(agentData.Name, agentId, operator,
 		hookId, handlerId, cmdline, false, args)
-	if err != nil {
+	if err != nil && !strings.Contains(err.Error(), "unknown command") {
 		return "", fmt.Errorf("command failed: %w", err)
 	}
 
-	return fmt.Sprintf("Command '%s' queued for agent #%d. Use agent_console to check results.", cmdline, agentId), nil
+	if taskId > 0 {
+		return fmt.Sprintf("Command '%s' queued for agent #%d (task %d). Use agent_tasks to check results.", cmdline, agentId, taskId), nil
+	}
+	return fmt.Sprintf("Command '%s' dispatched for agent #%d. Use agent_tasks to check results.", cmdline, agentId), nil
 }
 
 type cmdArgDef struct {
